@@ -2171,8 +2171,9 @@ class Client(Base):
 
         Pass pagination.nextCursor as cursor; an empty nextCursor ends the list.
 
-        Filters: ids, externalIds, sectionId, directOnly, availableForCopilot,
+        Filters: ids, externalIds, sectionId, directOnly, availableForAi,
         hasFile, search. directOnly without sectionId selects root documents.
+        The availableForCopilot field and filter are deprecated: use availableForAi.
         """
         self.parameters['filter'] = {
             name: int(value) if isinstance(value, bool) else value
